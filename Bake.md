@@ -1,4 +1,4 @@
-### This is a non-destructive way to produce an optimized variant of (almost) any avatar.
+### This is a non-destructive way to produce an optimized variant of (almost) any avatar. Made by Feilen
 
 Features:
 - Instantly duplicate and decimate any model, without affecting the original

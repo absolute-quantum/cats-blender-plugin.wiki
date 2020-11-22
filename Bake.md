@@ -1,6 +1,8 @@
-### This is a non-destructive way to produce an optimized variant of (almost) any avatar. Made by Feilen
+## This is a non-destructive way to produce an optimized variant of (almost) any avatar
 
-Features:
+**Made by Feilen**
+
+### Features:
 - Instantly duplicate and decimate any model, without affecting the original
 - Bake the original in Object coordinates, decimate, then rebake to Tangent coordinates, making the copy shade much like the original
 - Combines all meshes into one UV space, so the resulting mesh is setup to use a single material

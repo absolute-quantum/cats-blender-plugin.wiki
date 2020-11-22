@@ -43,11 +43,6 @@ Output textures for the above:
 ![image](https://user-images.githubusercontent.com/1109288/97838795-c70aa300-1c95-11eb-8efa-078f221c976b.png)
 ![image](https://user-images.githubusercontent.com/1109288/97838817-d7228280-1c95-11eb-94c3-ae3259f51275.png)
 
-To-dos:
-- ~~Localization strings need to moved to en_US~~ Done
-- ~~Recently switched "Prioritize face" from just ["Head", "LeftEye" and "RightEye"] and it seems a bit buggier, may switch it back.~~ 
-- ~~not exactly sure what the copyright message is supposed to say, name-wise?~~
-
 Future development:
 - I'd like to add an option to simplify the armature by merging weights to parents for all non-Humanoid bones, so the Quest version produced is always Excellent-rated (for any non-AV3 avatar)
 - ~~It might be possible to weight decimation on 'how likely this vertex is to be animated', still fiddling with that.~~ Edit: done!

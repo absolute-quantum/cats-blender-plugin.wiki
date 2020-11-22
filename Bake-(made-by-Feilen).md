@@ -1,8 +1,4 @@
-![image](https://user-images.githubusercontent.com/1109288/97830517-147d1500-1c82-11eb-8b20-feba732ad672.png)
-
-**Made by Feilen**
-
-This is a non-destructive way to produce an optimized variant of (almost) any avatar.
+### This is a non-destructive way to produce an optimized variant of (almost) any avatar.
 
 Features:
 - Instantly duplicate and decimate any model, without affecting the original
@@ -26,6 +22,8 @@ Features:
   - Emission
 - Uses the new 'Smart' decimation mode, preserving visemes/blend shapes
 - Creates a new material setup to show you how the new textures are supposed to be plugged into Unity
+
+![image](https://user-images.githubusercontent.com/1109288/97830517-147d1500-1c82-11eb-8b20-feba732ad672.png)
 
 For most people, all you'll have to do is click either 'Quest' or 'Desktop' and then click 'Copy and Bake' and the resulting avatar will be spat out after Blender finishes rendering it!
 

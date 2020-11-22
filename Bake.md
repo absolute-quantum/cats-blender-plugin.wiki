@@ -1,6 +1,7 @@
 ![image](https://user-images.githubusercontent.com/1109288/97830517-147d1500-1c82-11eb-8b20-feba732ad672.png)
 
 This is a non-destructive way to produce an optimized variant of (almost) any avatar.
+**Made by Feilen**
 
 Features:
 - Instantly duplicate and decimate any model, without affecting the original
@@ -45,7 +46,6 @@ Output textures for the above:
 
 Future development:
 - I'd like to add an option to simplify the armature by merging weights to parents for all non-Humanoid bones, so the Quest version produced is always Excellent-rated (for any non-AV3 avatar)
-- ~~It might be possible to weight decimation on 'how likely this vertex is to be animated', still fiddling with that.~~ Edit: done!
 - 'Advanced' submenu exposing things like sample count, custom passes, etc
 - Detail mask baking (will have to be a more manual process)
 - Method to bake diffuse (and/or AO) to vertex colors, since quest shaders support those without needing an extra texture

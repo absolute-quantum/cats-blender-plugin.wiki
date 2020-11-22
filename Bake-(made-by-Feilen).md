@@ -1,7 +1,8 @@
 ![image](https://user-images.githubusercontent.com/1109288/97830517-147d1500-1c82-11eb-8b20-feba732ad672.png)
 
-This is a non-destructive way to produce an optimized variant of (almost) any avatar.
 **Made by Feilen**
+
+This is a non-destructive way to produce an optimized variant of (almost) any avatar.
 
 Features:
 - Instantly duplicate and decimate any model, without affecting the original

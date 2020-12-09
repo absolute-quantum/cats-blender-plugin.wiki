@@ -1,4 +1,4 @@
-## This is a non-destructive way to produce an optimized variant of (almost) any avatar
+## This is a non-destructive way to produce an optimized variant of (almost) any avatar. One click to optimize your model for Quest!
 
 **Made by Feilen**
 

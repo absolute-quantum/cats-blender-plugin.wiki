@@ -1,8 +1,12 @@
-## This is a non-destructive way to produce an optimized variant of (almost) any avatar. One click to optimize your model for Quest!
+## This is a non-destructive way to produce a Quest variant of (almost) any avatar. One click to optimize your model for Quest or Desktop!
 
 **Made by Feilen**
 
-### Features:
+### What is it?
+
+![image](images/bake-overview.png)
+![image](images/bake-overview-wireframe.png)
+
 - Instantly duplicate and decimate any model, without affecting the original
 - Bake the original in Object coordinates, decimate, then rebake to Tangent coordinates, making the copy shade much like the original
 - Combines all meshes into one UV space, so the resulting mesh is setup to use a single material
@@ -12,38 +16,94 @@
   - Once passes are determined, organizes the Alpha pack settings to have the most efficient possible configuration
   - Also sets texture resolution and tri counts to meet 'Excellent' ratings on their relevant platforms
 - Bake almost every pass supported by the Standard shader
-  - Diffuse (color)
-  - Normals (combining both the original material normals and the difference caused by decimation)
-  - Smoothness (created by inverting the result of a Roughness bake)
-    - Optionally bake to either Diffuse or Metallic alpha
-  - Ambient Occlusion, with an option prevent the eyes from baking to avoid eye socket shadows being baked over the surface
-  - 'Quest diffuse' - Ambient occlusion isn't supported on Quest, but since Quest worlds are discouraged from using any realtime lights, you get almost the same effect by pre-multiplying in the AO against the diffuse, at the selected opacity (equivalent to the slider in Unity)
-  - Transparency - Not a native pass in Blender, so we temporarily swap the Roughness and Alpha channels for any Principled BSDF node in the model.
-    - Optionally pack to Diffuse alpha
-  - Metallic - Not a native pass in Blender, so we temporarily swap the Roughness and Metallic channels for any Principled BSDF node in the model.
-  - Emission
 - Uses the new 'Smart' decimation mode, preserving visemes/blend shapes
 - Creates a new material setup to show you how the new textures are supposed to be plugged into Unity
 
-![image](https://user-images.githubusercontent.com/1109288/97830517-147d1500-1c82-11eb-8b20-feba732ad672.png)
+### Quick start:
+For most people, all you'll have to do is:
+1. Click one of the 'Autodetect' buttons for what platform you're targetting, Desktop or Quest.
+   ![image](images/bake-autodetect.png)
+   * Optional: check 'Ambient Occlusion' for more shadow detail, as it's not detected by auto-detect.
+   ![image](images/bake-ambient.png)
+2. Click 'Copy and Bake (SLOW!)', and wait for it to complete (may take a while)
+![image](images/bake-run-bake.png)
+3. Once you've looked over the results, locate the 'CATS Bake' output directory, inside your current project directory.
+![image](images/bake-in-folder.png)
+4. Import the whole folder into your unity project.
+![image](images/bake-imported.png)
+   * For Quest, you'll want to make a duplicate of your unity project and click "Switch to Android platform" in the VRC control panel.
+   * Reccomended: For each texture, change the 'Mip Map Filtering' from 'Box' to 'Kaiser' to improve detail from a distance. This has no performance impact.
+   ![image](images/bake-kaiser.png)
+   * Optional: For each texture, try enabling 'Use Crunch Compression' and seeing if it makes a significant difference in quality. If it doesn't, leave it enabled.
+5. Setup your rig as usual (humanoid, map bones) and add to your scene.
+6. Copy your existing avatar's properties (and blueprint ID) to the new avatar.
+   * [Pumkin's Avatar Tools](https://github.com/rurre/PumkinsAvatarTools) can help you do this quickly.
+   * [Nara's Unity Tools](https://github.com/Naraenda/NarasUnityTools) can quickly simplify dynamic bones, by turning some into rotation constraints.
+7. Create a new Material (right click folder -> Create -> Material) and select the shader you'll be using.
+   * For Desktop, Standard is a good starting point.
+   * For Quest, you'll want to select your shader based on what passes you've selected:
+   	 * If you're using only a Diffuse map, select `VRChat/Mobile/Diffuse` or `VRChat/Mobile/Toon Lit`
+   	 * If you're using only a Diffuse and Normal map, select `VRChat/Mobile/Bumped Diffuse`
+   	 * Otherwise, select `VRChat/Mobile/Standard Lite`
+   * For Quest, it's reccomended to check [GPU instancing.](https://docs.vrchat.com/docs/quest-content-optimization)
+8. Drag and drop each texture to its slot in the material.
+   * Albedo: SCRIPT_questdiffusep.png if using AO, otherwise SCRIPT_diffuse.png
+   * Metallic: SCRIPT_metallic.png
+     * Metallic and Smoothness sliders should be set to 1 when the map used.
+   * Normal: SCRIPT_normal.png
+   * Emission: SCRIPT_emission.png 
+   	 * Make sure to check 'Enable Emission' if your'e using this.
+9. Drop the new material onto your avatar in the scene, or onto 'Body' in the 'Hierarchy' view.
+![image](images/bake-scene.png)
+10. Upload through the VRChat control panel!
 
-For most people, all you'll have to do is click either 'Quest' or 'Desktop' and then click 'Copy and Bake' and the resulting avatar will be spat out after Blender finishes rendering it!
+### Common issues:
 
-Some results, with the relevant autodetected settings for Quest:
-![image](https://user-images.githubusercontent.com/1109288/97831246-48593a00-1c84-11eb-8aae-16a66394d5f2.png)
-![image](https://user-images.githubusercontent.com/1109288/97838363-e6ed9700-1c94-11eb-9383-e4725c26ab43.png)
-56k tris, 3 materials @ 4096x4096, 2 meshes -> 5k tris, 1 material @ 1024x1024, 1 mesh
-![image](https://user-images.githubusercontent.com/1109288/97831354-9a9a5b00-1c84-11eb-837f-8cfe35333db9.png)
-40k tris, 1 material @ 4096x4096, 1 mesh -> 5k tris, 1 material @ 1024x1024, 1 mesh
-![image](https://user-images.githubusercontent.com/1109288/97836846-03d49b00-1c92-11eb-9e9f-b30ad8eccaf7.png)
-34k tris, 1 material @ 2048x2048, 1 mesh -> 5k tris, 1 material @ 1024x1024, 1 mesh
-![image](https://user-images.githubusercontent.com/1109288/97838178-865e5a00-1c94-11eb-83c7-2cf191065f49.png)
-Same as above, with with baked-in AO (model's skirt has some normal issues, ignore that)
-Output textures for the above:
-![image](https://user-images.githubusercontent.com/1109288/97838545-3e8c0280-1c95-11eb-8b37-9667d282f812.png)
-![image](https://user-images.githubusercontent.com/1109288/97838579-5499c300-1c95-11eb-8b80-67e98aa30ddf.png)
-![image](https://user-images.githubusercontent.com/1109288/97838795-c70aa300-1c95-11eb-8efa-078f221c976b.png)
-![image](https://user-images.githubusercontent.com/1109288/97838817-d7228280-1c95-11eb-94c3-ae3259f51275.png)
+- When baking, my model looks like the shading is broken.
+	- Your islands are probably self-overlapping somehow. Try setting 'Overlap Correction' to 'Unmirror' or at worst 'Reproject'
+- The islands end up super tiny or some object is way too prioritized after baking.
+	- Apply scale for your objects.
+- One or more objects end up all one color/wrong after baking.
+	- Your object may not have a UV map. Try creating one, or using 'Reproject' to have one generated automatically.
+
+### Detailed options:
+
+#### General options
+
+- Resolution: The width and height of the resulting textures.
+	- Reccomended: 2048 for Desktop, 1024 for quest.
+- Decimate: Whether to reduce the triangle count. Reccomended if you don't already have an optimized tri count.
+	- Tris: The number of tris to reduce to. Lower is better, experiment with even lower than the set limits if you can.
+		- On Desktop, this should either be 32000 (Excellent) or 70000 (Good). 
+		- On Quest, this should either be 5000 (Excellent) or 7500 (Medium).
+			- While you can still upload at up to 10000 on Quest, people will be unable to see your avatar by default.
+    - Animation weighting: Attempts to preserve more geometry around joints/shape keys. Will allow things to animate better at the cost of shape accuracy.
+- Generate UVMap: Produces a new, non-overlapping UVMap. Neccesary for Normal maps to be produced correctly. Only disable if your UVMap doesn't overlap.
+	- Prioritize Head/Eyes: Scales the islands for Head/Eyes up by a given factor, letting them be extra detailed.
+	- Overlap correction: The method used to ensure islands don't self-intersect. Use 'unmirror' if your islands self-intersect only across the middle of the X axis, 'Reproject' if you have any other unusual situation. 'None' is fine if none of your islands are self-intersecting.
+- Quick Compare: Move the resulting model over on the X axis so you can quickly compare it against the original.
+
+#### Passes
+
+- Diffuse (Color): The un-lit color of your model. Most models will use this.
+	- Alpha: What to pack to the Alpha channel. The Autodetect button will automatically pick the most efficient setup for this.
+	![image](images/beforeafter-diffuse.png)
+- Normal (Bump): Allows your model to mimic more detailed geometry and surface detail, by shading as if certain areas are facing another direction. HIGHLY reccomended if you're decimating, as the Bake panel takes advantage of this to preserve a lot of detail.
+	- Apply transformations: Applies all transformations when baking. Can avoid some unusual issues.
+	![image](images/beforeafter-normal.png)
+- Smoothness: The smoothness detail of your avatar. Can create shiny or matte areas, great for increasing detail. Created by inverting the 'Roughness' that Blender uses.
+![image](images/beforeafter-smoothness.png)
+- Ambient Occlusion: Shadows caused by light reflecting between the object and itself. Adds a great amount of detail in corners, reccomended if it doesn't cause artifacts with your avatar. Can be messy if your avatar animates areas that are still when baking.
+	- Set eyes to full brightness: Since eyes animate, you probably want this. Without it, the shadow of your eye sockets will be projected onto the surface of your eyes.
+![image](images/beforeafter-ao.png)
+- Quest Diffuse: Quest does not support Ambient Occlusion natively, but it's possible to get the same level of detail by pre-multiplying the Ambient bake pass into the Diffuse color. Use if you're targetting Quest and want AO.
+	- AO Opacity: The multiplier for the shadow into the map. 0.75 is forgiving while still being fairly dark. Should match the 'AO' slider for Desktop in unity.
+- Transparency: Self-explainatory. Not a native pass in Blender, so may be prone to issues.
+- Metallic: How 'metal' a material is, generally '0' for non-metals and '1' for metals. Affects the color of light reflected.
+![image](images/beforeafter-metallic.png)
+- Emit: The color of light emitted, used for anything that glows.
+
+
 
 Future development:
 - I'd like to add an option to simplify the armature by merging weights to parents for all non-Humanoid bones, so the Quest version produced is always Excellent-rated (for any non-AV3 avatar)

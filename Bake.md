@@ -47,11 +47,11 @@ For most people, all you'll have to do is:
    	 * Otherwise, select `VRChat/Mobile/Standard Lite`
    * For Quest, it's reccomended to check [GPU instancing.](https://docs.vrchat.com/docs/quest-content-optimization)
 8. Drag and drop each texture to its slot in the material.
-   * Albedo: SCRIPT_questdiffusep.png if using AO, otherwise SCRIPT_diffuse.png
-   * Metallic: SCRIPT_metallic.png
+   * Albedo: `SCRIPT_questdiffuse.png` if using AO, otherwise `SCRIPT_diffuse.png`
+   * Metallic: `SCRIPT_metallic.png`
      * Metallic and Smoothness sliders should be set to 1 when the map used.
-   * Normal: SCRIPT_normal.png
-   * Emission: SCRIPT_emission.png 
+   * Normal: `SCRIPT_normal.png`
+   * Emission: `SCRIPT_emission.png` 
    	 * Make sure to check 'Enable Emission' if your'e using this.
 9. Drop the new material onto your avatar in the scene, or onto 'Body' in the 'Hierarchy' view.
 ![image](images/bake-scene.png)
@@ -61,6 +61,9 @@ For most people, all you'll have to do is:
 
 - When baking, my model looks like the shading is broken.
 	- Your islands are probably self-overlapping somehow. Try setting 'Overlap Correction' to 'Unmirror' or at worst 'Reproject'
+- My model ends up with a lot of gray areas or wrong colors.
+	- It's best to run 'Remove Doubles' before baking. For PMD/PMX models, use PMD import with 'Remove Doubles' checked for best results.
+	- Reproject seems to work a lot better on 2.91 vs 2.83, try running it there for best results.
 - The islands end up super tiny or some object is way too prioritized after baking.
 	- Apply scale for your objects.
 - One or more objects end up all one color/wrong after baking.
@@ -98,7 +101,7 @@ For most people, all you'll have to do is:
 ![image](images/beforeafter-ao.png)
 - Quest Diffuse: Quest does not support Ambient Occlusion natively, but it's possible to get the same level of detail by pre-multiplying the Ambient bake pass into the Diffuse color. Use if you're targetting Quest and want AO.
 	- AO Opacity: The multiplier for the shadow into the map. 0.75 is forgiving while still being fairly dark. Should match the 'AO' slider for Desktop in unity.
-- Transparency: Self-explainatory. Not a native pass in Blender, so may be prone to issues.
+- Transparency: Self-explanatory. Not a native pass in Blender, so may be prone to issues.
 - Metallic: How 'metal' a material is, generally '0' for non-metals and '1' for metals. Affects the color of light reflected.
 ![image](images/beforeafter-metallic.png)
 - Emit: The color of light emitted, used for anything that glows.

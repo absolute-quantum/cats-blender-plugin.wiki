@@ -38,7 +38,7 @@ For most people, all you'll have to do is:
 5. Setup your rig as usual (humanoid, map bones) and add to your scene.
 6. Copy your existing avatar's properties (and blueprint ID) to the new avatar.
    * [Pumkin's Avatar Tools](https://github.com/rurre/PumkinsAvatarTools) can help you do this quickly.
-   * [Nara's Unity Tools](https://github.com/Naraenda/NarasUnityTools) can quickly simplify dynamic bones, by turning some into rotation constraints.
+   * [Nara's Unity Tools](https://github.com/Naraenda/NarasUnityTools) can quickly simplify dynamic bones, by turning some into rotation constraints, and includes an option for fake bone gravity on Quest.
 7. Create a new Material (right click folder -> Create -> Material) and select the shader you'll be using.
    * For Desktop, Standard is a good starting point.
    * For Quest, you'll want to select your shader based on what passes you've selected:

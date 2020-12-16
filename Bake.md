@@ -52,7 +52,7 @@ For most people, all you'll have to do is:
      * Metallic and Smoothness sliders should be set to 1 when the map used.
    * Normal: `SCRIPT_normal.png`
    * Emission: `SCRIPT_emission.png` 
-   	 * Make sure to check 'Enable Emission' if your'e using this.
+   	 * Make sure to check 'Enable Emission' and set 'Emission Color' to #FFFFFF if you're using this!
 9. Drop the new material onto your avatar in the scene, or onto 'Body' in the 'Hierarchy' view.
 ![image](images/bake-scene.png)
 10. Upload through the VRChat control panel!

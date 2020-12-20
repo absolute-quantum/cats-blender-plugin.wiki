@@ -21,6 +21,7 @@
 
 ### Quick start:
 For most people, all you'll have to do is:
+
 0. Make sure your project is saved as a .blend somewhere.
 1. Click one of the 'Autodetect' buttons for what platform you're targetting, Desktop or Quest.
    ![image](images/bake-autodetect.png)

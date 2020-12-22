@@ -74,6 +74,8 @@ For most people, all you'll have to do is:
 - My output model ends up one solid color/my texture ends up completely transparent.
 ![image](https://cdn.discordapp.com/attachments/790488253764730920/790759626764714074/unknown.png)
 	- This can happen sometimes with GPU baking, try setting your Cycles rendering to CPU.
+- My normal map ends up completely wrong/sharp/facing the wrong direction.
+	- This can happen if your model has un-applied rotation. Select all and Ctrl+A -> "Apply all transforms" before baking.
 
 ### Detailed options:
 

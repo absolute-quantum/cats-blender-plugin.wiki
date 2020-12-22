@@ -71,6 +71,9 @@ For most people, all you'll have to do is:
 	- Apply scale for your objects.
 - One or more objects end up all one color/wrong after baking.
 	- Your object may not have a UV map. Try creating one, or using 'Reproject' to have one generated automatically.
+- My output model ends up one solid color/my texture ends up completely transparent.
+![image](https://cdn.discordapp.com/attachments/790488253764730920/790759626764714074/unknown.png)
+	- This can happen sometimes with GPU baking, try setting your Cycles rendering to CPU.
 
 ### Detailed options:
 

@@ -114,7 +114,10 @@ For most people, all you'll have to do is:
 ![image](images/beforeafter-metallic.png)
 - Emit: The color of light emitted, used for anything that glows.
 
+### Additional examples
+![image](https://cdn.discordapp.com/attachments/790488253764730920/791146826774216744/unknown.png)
 
+_'Dawn' model by [@zombies_in_soup](https://twitter.com/zombies_in_soup)_
 
 Future development:
 - I'd like to add an option to simplify the armature by merging weights to parents for all non-Humanoid bones, so the Quest version produced is always Excellent-rated (for any non-AV3 avatar)

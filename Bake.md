@@ -35,6 +35,7 @@ For most people, all you'll have to do is:
 ![image](images/bake-imported.png)
    * For Quest, you'll want to make a duplicate of your unity project and click "Switch to Android platform" in the VRC control panel.
    * Reccomended: For each texture, change the 'Mip Map Filtering' from 'Box' to 'Kaiser' to improve detail from a distance. This has no performance impact.
+   * Reccomended: For each texture, change filtering from 'Bilinear' to 'Trilinear', and (desktop only) set Anisotropic Filtering to 8x or 16x.
    ![image](images/bake-kaiser.png)
    * Optional: For each texture, try enabling 'Use Crunch Compression' and seeing if it makes a significant difference in quality. If it doesn't, leave it enabled.
 5. Setup your rig as usual (humanoid, map bones) and add to your scene.

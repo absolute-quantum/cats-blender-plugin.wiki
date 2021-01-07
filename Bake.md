@@ -23,6 +23,7 @@
 For most people, all you'll have to do is:
 
 0. Make sure your project is saved as a .blend somewhere.
+   - As of Cats 0.18.0, the 'Prioritize Head/Eyes' option can be a bit overzealous by default and result in very low quality textures on the body. Turn it off for now. 
 1. Click one of the 'Autodetect' buttons for what platform you're targetting, Desktop or Quest.
    ![image](images/bake-autodetect.png)
    * Optional: check 'Ambient Occlusion' for more shadow detail, as it's not detected by auto-detect.

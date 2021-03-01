@@ -7,6 +7,7 @@
 ![image](images/bake-overview.png)
 ![image](images/bake-overview-wireframe.png)
 
+- Material atlassing, but better!
 - Instantly duplicate and decimate any model, without affecting the original
 - Bake the original in Object coordinates, decimate, then rebake to Tangent coordinates, making the copy shade much like the original
 - Combines all meshes into one UV space, so the resulting mesh is setup to use a single material

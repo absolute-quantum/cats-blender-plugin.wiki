@@ -109,6 +109,7 @@ For most people, all you'll have to do is:
 #### Passes
 
 - Diffuse (Color): The un-lit color of your model. Most models will use this.
+	- Bake to vertex colors: If your model has relatively simple coloring, use this to completely avoid having any textures.
 	- Alpha: What to pack to the Alpha channel. The Autodetect button will automatically pick the most efficient setup for this.
 
 	![image](images/beforeafter-diffuse.png)

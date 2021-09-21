@@ -137,6 +137,17 @@ For most people, all you'll have to do is:
 
 <img src="images/bake-emission.jpg" width="800" />
 
+### Executing from the command line (Batch)
+
+Bake can be easily called from the command line, if your model is already reasonably sanely setup in a Blend file.
+
+```
+> blender Feilen.blend -b --python-expr "import bpy
+bpy.ops.cats_bake.preset_quest()
+bpy.ops.cats_bake.bake()
+exit()"
+```
+
 ### Additional examples
 ![image](https://cdn.discordapp.com/attachments/790488253764730920/791146826774216744/unknown.png)
 

@@ -198,7 +198,9 @@ For most people, all you'll have to do is:
     <td>(compressed, usually less than 1-2MB)</td>
   </tr>
 </table> 
+
 **Desktop:**
+
 * Same as above, but typically safe to go twice the texture resolution for each. (though 2048x2048 is usually fine for Diffuse)
 * Main difference is that you will want to set Anisotropic Filtering to 8x or 16x, for more texture clarity at angles.
 

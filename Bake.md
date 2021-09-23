@@ -40,11 +40,8 @@ For most people, all you'll have to do is:
 ![image](images/bake-in-folder.png)
 4. Import the whole folder into your unity project.
 ![image](images/bake-imported.png)
-   * For Quest, you'll want to make a duplicate of your unity project and click "Switch to Android platform" in the VRC control panel.
-   * Reccomended: For each texture, change the 'Mip Map Filtering' from 'Box' to 'Kaiser' to improve detail from a distance. This has no performance impact.
-   * Reccomended: For each texture, change filtering from 'Bilinear' to 'Trilinear', and (desktop only) set Anisotropic Filtering to 8x or 16x.
-   ![image](images/bake-kaiser.png)
-   * Optional: For each texture, try enabling 'Use Crunch Compression' and seeing if it makes a significant difference in quality. If it doesn't, leave it enabled.
+   * For Quest, you'll want to make a duplicate of your unity project and click "Switch to Android platform" in the VRC control panel.  
+   * Reccomended: For each texture, edit the texture settings as shown in [Reccomended Texture Settings](https://github.com/GiveMeAllYourCats/cats-blender-plugin/wiki/Bake#reccomended-texture-settings)
 5. Setup your rig as usual (humanoid, map bones) and add to your scene.
 6. Copy your existing avatar's properties (and blueprint ID) to the new avatar.
    * [Pumkin's Avatar Tools](https://github.com/rurre/PumkinsAvatarTools) can help you do this quickly.
@@ -136,6 +133,74 @@ For most people, all you'll have to do is:
 	- Bake Projected Light: Performs a full render instead of just copying the light value over. Causes lights to project onto neighboring surfaces, for a 'fake realtime' effect, fully Quest-compatible.
 
 <img src="images/bake-emission.jpg" width="800" />
+
+### Reccomended Texture Settings
+
+
+
+![image](images/bake-kaiser.png)
+
+**Quest:** 
+(Important: I reccomend you set your project's texture format to ASTC, as [reccomended in the docs](https://developer.oculus.com/documentation/unreal/unreal-ide-guide-android/). This doesn't allow crunch compression, but the VRAM size can often be halved or less.)
+<table>
+  <tr>
+    <th>Pass name</th>
+    <th>Mip Map Filtering</th>
+    <th>Filter Mode</th>
+    <th>Texture size</th>
+    <th>Compression</th>
+    <th>Resulting size</th>
+    <th>Notes</th>
+  </tr>
+  <tr>
+    <td>Diffuse/QuestDiffuse</td>
+    <td>Kaiser</td>
+    <td>Trilinear</td>
+    <td>2048x2048</td>
+    <td>Normal Quality</td>
+    <td>2728kb</td>
+    <td>Diffuse doesn't rely upon shading, so higher resolution can show off finer surface detail</td>
+  </tr>
+  <tr>
+    <td>Normal</td>
+    <td>Kaiser</td>
+    <td>Trilinear</td>
+    <td>1024x1024</td>
+    <td>Normal Quality</td>
+    <td>682kb</td>
+    <td>Normal maps are important! The key feature of Bake is its high-to-low complexity normal bake, which makes the lowpoly mesh shade like it's the higher poly one</td>
+  </tr>
+  <tr>
+    <td>Metallic(R)Smoothness(A)</td>
+    <td>Kaiser</td>
+    <td>Trilinear</td>
+    <td>512x512</td>
+    <td>Low Quality</td>
+    <td>85kb</td>
+    <td>If you're using this map to show fine surface details, use the same options as Normal. Otherwise, it's pretty safe to compress</td>
+  </tr>
+  <tr>
+    <td>Emit</td>
+    <td>Kaiser</td>
+    <td>Trilinear</td>
+    <td>1024x1024</td>
+    <td>High Quality</td>
+    <td>1264kb</td>
+    <td>Emission is completely dependent on the encoded texture, and really easily shows compression artifacts. Higher quality is worth it.</td>
+  </tr>
+  <tr>
+    <td></td>
+    <td></td>
+    <td></td>
+    <td></td>
+    <td>Total, if using all:</td>
+    <td>4759kb</td>
+    <td>(compressed, usually less than 1-2MB)</td>
+  </tr>
+</table> 
+**Desktop:**
+* Same as above, but typically safe to go twice the texture resolution for each. (though 2048x2048 is usually fine for Diffuse)
+* Main difference is that you will want to set Anisotropic Filtering to 8x or 16x, for more texture clarity at angles.
 
 ### Executing from the command line (Batch)
 

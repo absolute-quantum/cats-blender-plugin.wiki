@@ -144,9 +144,9 @@ For most people, all you'll have to do is:
 	- Bake Projected Light: Performs a full render instead of just copying the light value over. Causes lights to project onto neighboring surfaces, for a 'fake realtime' effect, fully Quest-compatible.
 
 
-	<img src="images/All1.png" width="250"/>
+	<img src="images/all1.png" width="250"/>
 	<img src="images/noemission1.png" width="250"/>
-	<img src="images/onlyemission1.png.png" width="250"/>
+	<img src="images/onlyemission1.png" width="250"/>
 ### Reccomended Texture Settings
 
 

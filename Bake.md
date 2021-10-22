@@ -31,15 +31,15 @@ For most people, all you'll have to do is:
 0. Make sure your project is saved as a .blend somewhere.
    - As of Cats 0.18.0, the 'Prioritize Head/Eyes' option can be a bit overzealous by default and result in very low quality textures on the body. Turn it off for now. 
 1. Click one of the 'Autodetect' buttons for what platform you're targetting, Desktop or Quest.
-   ![image](images/bake-autodetect.png)
+   <img src="images/bake-autodetect.png"/>
    * Optional: check 'Ambient Occlusion' for more shadow detail, as it's not detected by auto-detect.
-   ![image](images/bake-ambient.png)
+   <img src="images/bake-ambient.png"/>
 2. Click 'Copy and Bake (SLOW!)', and wait for it to complete (may take a while)
-![image](images/bake-run-bake.png)
+<img src="images/bake-run-bake.png"/>
 3. Once you've looked over the results, locate the 'CATS Bake' output directory, inside your current project directory.
-![image](images/bake-in-folder.png)
+<img src="images/bake-in-folder.png"/>
 4. Import the whole folder into your unity project.
-![image](images/bake-imported.png)
+<img src="images/bake-imported.png"/>
    * For Quest, you'll want to make a duplicate of your unity project and click "Switch to Android platform" in the VRC control panel.  
    * Reccomended: For each texture, edit the texture settings as shown in [Reccomended Texture Settings](https://github.com/GiveMeAllYourCats/cats-blender-plugin/wiki/Bake#reccomended-texture-settings)
 5. Setup your rig as usual (humanoid, map bones) and add to your scene.
@@ -61,7 +61,7 @@ For most people, all you'll have to do is:
    * Emission: `SCRIPT_emission.png` 
    	 * Make sure to check 'Enable Emission' and set 'Emission Color' to #FFFFFF if you're using this!
 9. Drop the new material onto your avatar in the scene, or onto 'Body' in the 'Hierarchy' view.
-![image](images/bake-scene.png)
+<img src="images/bake-scene.png"/>
 10. Upload through the VRChat control panel!
 
 ### Common issues:
@@ -109,49 +109,49 @@ For most people, all you'll have to do is:
 	- Bake to vertex colors: If your model has relatively simple coloring, use this to completely avoid having any textures.
 	- Alpha: What to pack to the Alpha channel. The Autodetect button will automatically pick the most efficient setup for this.
 
-	![image](images/All.png)
-	![image](images/nodiffuse.png)
-	![image](images/onlydiffuse.png)
+	<img src="images/All.png" width="250"/>
+	<img src="images/nodiffuse.png" width="250"/>
+	<img src="images/onlydiffuse.png" width="250"/>
 - Normal (Bump): Allows your model to mimic more detailed geometry and surface detail, by shading as if certain areas are facing another direction. HIGHLY reccomended if you're decimating, as the Bake panel takes advantage of this to preserve a lot of detail.
 	- Apply transformations: Applies all transformations when baking. Can avoid some unusual issues.
 
-	![image](images/All.png)
-	![image](images/nonormal.png)
-	![image](images/onlynormal.png)
+	<img src="images/All.png" width="250"/>
+	<img src="images/nonormal.png" width="250"/>
+	<img src="images/onlynormal.png" width="250"/>
 
 	![By Banlu Kemiyatorn - Own work, Public Domain, https://commons.wikimedia.org/w/index.php?curid=5798875](https://upload.wikimedia.org/wikipedia/commons/9/9a/%E0%B9%80%E0%B8%9B%E0%B8%A3%E0%B8%B5%E0%B8%A2%E0%B8%9A%E0%B9%80%E0%B8%97%E0%B8%B5%E0%B8%A2%E0%B8%9A%E0%B9%82%E0%B8%A1%E0%B9%80%E0%B8%94%E0%B8%A5%E0%B8%97%E0%B8%B5%E0%B9%88%E0%B9%83%E0%B8%8A%E0%B9%89_normal_map.png)
 - Smoothness: The smoothness detail of your avatar. Can create shiny or matte areas, great for increasing detail. Created by inverting the 'Roughness' that Blender uses.
 
 
-	![image](images/All.png)
-	![image](images/nosmoothness.png)
-	![image](images/onlysmoothness.png)
+	<img src="images/All.png" width="250"/>
+	<img src="images/nosmoothness.png" width="250"/>
+	<img src="images/onlysmoothness.png" width="250"/>
 - Ambient Occlusion: Shadows caused by light reflecting between the object and itself. Adds a great amount of detail in corners, reccomended if it doesn't cause artifacts with your avatar. Can be messy if your avatar animates areas that are still when baking.
 	- Set eyes to full brightness: Since eyes animate, you probably want this. Without it, the shadow of your eye sockets will be projected onto the surface of your eyes.
 
 
-	![image](images/All.png)
-	![image](images/noao.png)
-	![image](images/onlyao.png)
+	<img src="images/All.png" width="250"/>
+	<img src="images/noao.png" width="250"/>
+	<img src="images/onlyao.png" width="250"/>
 - Quest Diffuse: Quest does not support Ambient Occlusion natively, but it's possible to get the same level of detail by pre-multiplying the Ambient bake pass into the Diffuse color. Use if you're targetting Quest and want AO.
 	- AO Opacity: The multiplier for the shadow into the map. 0.75 is forgiving while still being fairly dark. Should match the 'AO' slider for Desktop in unity.
 - Transparency: Self-explanatory. Not a native pass in Blender, so may be prone to issues.
 - Metallic: How 'metal' a material is, generally '0' for non-metals and '1' for metals. Affects the color of light reflected.
-	![image](images/All.png)
-	![image](images/nometallic.png)
-	![image](images/onlymetallic.png)
+	<img src="images/All.png" width="250"/>
+	<img src="images/nometallic.png" width="250"/>
+	<img src="images/onlymetallic.png" width="250"/>
 - Emit: The color of light emitted, used for anything that glows.
 	- Bake Projected Light: Performs a full render instead of just copying the light value over. Causes lights to project onto neighboring surfaces, for a 'fake realtime' effect, fully Quest-compatible.
 
 
-	![image](images/All1.png)
-	![image](images/noemission1.png)
-	![image](images/onlyemission1.png.png)
+	<img src="images/All1.png" width="250"/>
+	<img src="images/noemission1.png" width="250"/>
+	<img src="images/onlyemission1.png.png" width="250"/>
 ### Reccomended Texture Settings
 
 
 
-![image](images/bake-kaiser.png)
+<img src="images/bake-kaiser.png"/>
 
 **Quest:** 
 (Important: I reccomend you set your project's texture format to ASTC, as [reccomended in the docs](https://developer.oculus.com/documentation/unreal/unreal-ide-guide-android/). This doesn't allow crunch compression, but the VRAM size can often be halved or less.)

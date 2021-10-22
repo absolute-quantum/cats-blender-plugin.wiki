@@ -109,31 +109,44 @@ For most people, all you'll have to do is:
 	- Bake to vertex colors: If your model has relatively simple coloring, use this to completely avoid having any textures.
 	- Alpha: What to pack to the Alpha channel. The Autodetect button will automatically pick the most efficient setup for this.
 
-	![image](images/beforeafter-diffuse.png)
+	![image](images/All.png)
+	![image](images/nodiffuse.png)
+	![image](images/onlydiffuse.png)
 - Normal (Bump): Allows your model to mimic more detailed geometry and surface detail, by shading as if certain areas are facing another direction. HIGHLY reccomended if you're decimating, as the Bake panel takes advantage of this to preserve a lot of detail.
 	- Apply transformations: Applies all transformations when baking. Can avoid some unusual issues.
 
-	![image](images/beforeafter-normal.png)
+	![image](images/All.png)
+	![image](images/nonormal.png)
+	![image](images/onlynormal.png)
 
 	![By Banlu Kemiyatorn - Own work, Public Domain, https://commons.wikimedia.org/w/index.php?curid=5798875](https://upload.wikimedia.org/wikipedia/commons/9/9a/%E0%B9%80%E0%B8%9B%E0%B8%A3%E0%B8%B5%E0%B8%A2%E0%B8%9A%E0%B9%80%E0%B8%97%E0%B8%B5%E0%B8%A2%E0%B8%9A%E0%B9%82%E0%B8%A1%E0%B9%80%E0%B8%94%E0%B8%A5%E0%B8%97%E0%B8%B5%E0%B9%88%E0%B9%83%E0%B8%8A%E0%B9%89_normal_map.png)
 - Smoothness: The smoothness detail of your avatar. Can create shiny or matte areas, great for increasing detail. Created by inverting the 'Roughness' that Blender uses.
 
-![image](images/beforeafter-smoothness.png)
+
+	![image](images/All.png)
+	![image](images/nosmoothness.png)
+	![image](images/onlysmoothness.png)
 - Ambient Occlusion: Shadows caused by light reflecting between the object and itself. Adds a great amount of detail in corners, reccomended if it doesn't cause artifacts with your avatar. Can be messy if your avatar animates areas that are still when baking.
 	- Set eyes to full brightness: Since eyes animate, you probably want this. Without it, the shadow of your eye sockets will be projected onto the surface of your eyes.
 
-![image](images/beforeafter-ao.png)
+
+	![image](images/All.png)
+	![image](images/noao.png)
+	![image](images/onlyao.png)
 - Quest Diffuse: Quest does not support Ambient Occlusion natively, but it's possible to get the same level of detail by pre-multiplying the Ambient bake pass into the Diffuse color. Use if you're targetting Quest and want AO.
 	- AO Opacity: The multiplier for the shadow into the map. 0.75 is forgiving while still being fairly dark. Should match the 'AO' slider for Desktop in unity.
 - Transparency: Self-explanatory. Not a native pass in Blender, so may be prone to issues.
 - Metallic: How 'metal' a material is, generally '0' for non-metals and '1' for metals. Affects the color of light reflected.
-![image](images/beforeafter-metallic.png)
-
+	![image](images/All.png)
+	![image](images/nometallic.png)
+	![image](images/onlymetallic.png)
 - Emit: The color of light emitted, used for anything that glows.
 	- Bake Projected Light: Performs a full render instead of just copying the light value over. Causes lights to project onto neighboring surfaces, for a 'fake realtime' effect, fully Quest-compatible.
 
-<img src="images/bake-emission.jpg" width="800" />
 
+	![image](images/All1.png)
+	![image](images/noemission1.png)
+	![image](images/onlyemission1.png.png)
 ### Reccomended Texture Settings
 
 

@@ -2,6 +2,7 @@
 * [Immersive scaler: Fine tuned automated avatar scaling, for VRChat by triazo](https://github.com/triazo/immersive_scaler)
 * [BlenderNodesToUnityShader by 989onan](https://github.com/989onan/BlenderNodesToUnityShader)
 * [ApplyModifierForObjectWithShapeKeys by przemir](https://github.com/przemir/ApplyModifierForObjectWithShapeKeys)
+* [gret: Preserve normals when combining hair curves, and other useful tools by greisane](https://github.com/greisane/gret)
 
 # Tutorials
 * [VRChat Real Digitigrade Legs Tutorial by DragonSkyRunner](https://www.furaffinity.net/view/44035707/)

@@ -217,6 +217,13 @@ For most people, all you'll have to do is:
 * Same as above, but typically safe to go twice the texture resolution for each. (though 2048x2048 is usually fine for Diffuse)
 * Main difference is that you will want to set Anisotropic Filtering to 8x or 16x, for more texture clarity at angles.
 
+### Note on Bump Map input vs real displacement
+
+If you intend to bake ambient occlusion, it's highly reccomended that you use a height map with Displacement instead of bump map node (or normal map).
+
+To do this, you will need to connect a 'displacement' node between your height map and material output, and ensure your mesh has a 'subdivision' or 'multires' modifier with a handful of subdivisions present. You also need to enable displacement on a material basis in the sidebar: Material Properties -> Settings -> Surface -> set 'Displacement' to 'Displacement Only'
+
+
 ### Executing from the command line (Batch)
 
 Bake can be easily called from the command line, if your model is already reasonably sanely setup in a Blend file.

@@ -3,6 +3,7 @@
 * [BlenderNodesToUnityShader by 989onan](https://github.com/989onan/BlenderNodesToUnityShader)
 * [ApplyModifierForObjectWithShapeKeys by przemir](https://github.com/przemir/ApplyModifierForObjectWithShapeKeys)
 * [gret: Preserve normals when combining hair curves, and other useful tools by greisane](https://github.com/greisane/gret)
+* [Mesh Data Transfer for Blender - copy shapekeys between objects with different topology](https://gumroad.com/l/tOKEh)
 
 # Tutorials
 * [VRChat Real Digitigrade Legs Tutorial by DragonSkyRunner](https://www.furaffinity.net/view/44035707/)

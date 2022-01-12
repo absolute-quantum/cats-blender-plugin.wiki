@@ -216,6 +216,9 @@ For most people, all you'll have to do is:
 
 * Same as above, but typically safe to go twice the texture resolution for each. (though 2048x2048 is usually fine for Diffuse)
 * Main difference is that you will want to set Anisotropic Filtering to 8x or 16x, for more texture clarity at angles.
+### How can I see what it'll look like on the Quest?
+
+Almost all Quest worlds use baked lighting settings and a gradient, single-color, or skybox environment lighting. Disable all directional or realtime lights in your avatar scene, and then in the Lighting panel (Window->Rendering->Lighting) see what your model looks like with Source set to Gradient, Single Color (set to white) and Skybox lighting. 
 
 ### Note on Bump Map input vs real displacement
 

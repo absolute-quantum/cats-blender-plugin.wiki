@@ -37,9 +37,13 @@ For most people, all you'll have to do is:
 2. Click 'Copy and Bake (SLOW!)', and wait for it to complete (may take a while)
 <img src="images/bake-run-bake.png"/>
 3. Once you've looked over the results, locate the 'CATS Bake' output directory, inside your current project directory.
+
 <img src="images/bake-in-folder.png"/>
+
 4. Import the whole folder into your unity project.
+
 <img src="images/bake-imported.png"/>
+
    * For Quest, you'll want to make a duplicate of your unity project and click "Switch to Android platform" in the VRC control panel.  
    * Reccomended: For each texture, edit the texture settings as shown in [Reccomended Texture Settings](https://github.com/GiveMeAllYourCats/cats-blender-plugin/wiki/Bake#reccomended-texture-settings)
 5. Setup your rig as usual (humanoid, map bones) and add to your scene.
@@ -61,7 +65,9 @@ For most people, all you'll have to do is:
    * Emission: `SCRIPT_emission.png` 
    	 * Make sure to check 'Enable Emission' and set 'Emission Color' to #FFFFFF if you're using this!
 9. Drop the new material onto your avatar in the scene, or onto 'Body' in the 'Hierarchy' view.
+
 <img src="images/bake-scene.png"/>
+
 10. Upload through the VRChat control panel!
 
 ### Common issues:

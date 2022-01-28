@@ -8,3 +8,4 @@
 # Tutorials
 * [VRChat Real Digitigrade Legs Tutorial by DragonSkyRunner](https://www.furaffinity.net/view/44035707/)
 * [Twist bones: What are they, and how do you use them? by Xiexe (archive version, original site down)](https://web.archive.org/web/20211014084533/https://vrcat.club/threads/tutorial-guide-twist-bones-what-are-they-and-how-do-you-use-them.3622/)
+* [How to setup an Emission radial menu by Sacred](https://cdn.discordapp.com/attachments/458749371043938314/936433879995285535/EmissionRadial.png)

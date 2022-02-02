@@ -59,4 +59,6 @@ Now we need to set the twist bone's settings. '0.5' is a pretty good starting po
 
 Repeat for the other bones and... that's it! You're done! Upload it and you can see it in action in VRChat!
 
+_Hint: to save some time, create a rotation constraint and only add a source slot/set weight/uncheck 'x' and 'z'. In the upper right corner of the component, click the drop down and 'Copy Component'. Then for each bone 'Paste Component as New', drop on the source, and hit 'Activate'._
+
 _Note, constraints are currently not supported on Quest, so twistbones won't work on the platform. They won't cause problems though!_

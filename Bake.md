@@ -2,11 +2,19 @@
 
 **Made by Feilen**
 
+<img src="images/quest-anim.gif" width="500" />
+
 ### What is it?
 
-<img src="images/bake-quest-screenshot.jpg" width="800" />
+<img src="assets/markdown-img-paste-20220320212122901.png" width="500" />
+<img src="assets/markdown-img-paste-20220320212335931.png" width="500" />
 
-_5000 tri version of model, running on Quest 1. Ambient occlusion baked and premultiplied._
+<img src="assets/markdown-img-paste-20220320213501867.png" width="500" />
+<img src="assets/markdown-img-paste-20220320214819574.png" width="500" />
+
+_Up/Left: 'Good' 10000 tri version of model, running on Quest 1. Up/Right: 'Excellent' 32k tri model, running on Desktop.  Ambient occlusion and lighting baked and premultiplied._
+
+_Down/Left: Nearly the same model, but running in Garry's Mod. Down/Right: Same model, but in Second Life._
 
 <img src="images/bake-overview.png" width="800" />
 
@@ -29,7 +37,7 @@ _5000 tri version of model, running on Quest 1. Ambient occlusion baked and prem
 For most people, all you'll have to do is:
 
 0. Make sure your project is saved as a .blend somewhere.
-   - As of Cats 0.18.0, the 'Prioritize Head/Eyes' option can be a bit overzealous by default and result in very low quality textures on the body. Turn it off for now. 
+   - As of Cats 0.18.0, the 'Prioritize Head/Eyes' option can be a bit overzealous by default and result in very low quality textures on the body. Turn it off for now.
 1. Click one of the 'Autodetect' buttons for what platform you're targetting, Desktop or Quest.
    <img src="images/bake-autodetect.png"/>
    * Optional: check 'Ambient Occlusion' for more shadow detail, as it's not detected by auto-detect.
@@ -62,7 +70,7 @@ For most people, all you'll have to do is:
    * Metallic: `SCRIPT_metallic.png`
      * Metallic and Smoothness sliders should be set to 1 when the map used.
    * Normal: `SCRIPT_normal.png`
-   * Emission: `SCRIPT_emission.png` 
+   * Emission: `SCRIPT_emission.png`
    	 * Make sure to check 'Enable Emission' and set 'Emission Color' to #FFFFFF if you're using this!
 9. Drop the new material onto your avatar in the scene, or onto 'Body' in the 'Hierarchy' view.
 
@@ -95,14 +103,14 @@ For most people, all you'll have to do is:
 	- Reccomended: 2048 for Desktop, 1024 for quest.
 - Decimate: Whether to reduce the triangle count. Reccomended if you don't already have an optimized tri count.
 	- Tris: The number of tris to reduce to. Lower is better, experiment with even lower than the set limits if you can.
-		- On Desktop, this should either be 32000 (Excellent) or 70000 (Good). 
+		- On Desktop, this should either be 32000 (Excellent) or 70000 (Good).
 		- On Quest, this should either be 7500 (Excellent), 10000 (Good), or 15000 (Medium).
 			- While you can still upload at up to 20000 on Quest, people will be unable to see your avatar by default.
 - Generate UVMap: Produces a new, non-overlapping UVMap. Neccesary for Normal maps to be produced correctly. Only disable if your UVMap doesn't overlap.
 	- Prioritize Head/Eyes: Scales the islands for Head/Eyes up by a given factor, letting them be extra detailed.
 	- Overlap correction: The method used to ensure islands don't self-intersect. Use 'unmirror' if your islands self-intersect only across the middle of the X axis, 'Reproject' if you have any other unusual situation. 'None' is fine if none of your islands are self-intersecting. 'Manual' can be used if you have specific needs, this will use any UVMap named 'Target' when baking.
 - Quick Compare: Move the resulting model over on the X axis so you can quickly compare it against the original.
-- Optimize static shapekeys: This will split your model into two meshes, one with all shapekey-affected geometry and one with everything else. This can considerably decrease GPU cost and model size, especially when many shapekeys are active, at the cost of adding a slight CPU cost. 
+- Optimize static shapekeys: This will split your model into two meshes, one with all shapekey-affected geometry and one with everything else. This can considerably decrease GPU cost and model size, especially when many shapekeys are active, at the cost of adding a slight CPU cost.
 	- This fixes your edge normals in place when separating, preventing any visible seams, but requires the lighting anchor per mesh in your Unity scene to be set to one of your avatar's bones. The script put into the output folder 'BakeFixer.cs' takes care of this for you!
 - Ignore hidden objects: Useful if you want to make multiple outfits or versions of an avatar, this will ignore any mesh which is currently hidden when baking. Important, don't hide your armature when this is selected!
 - Apply current shapekey mix: This will update your basis to match the current state of your shapekeys. This is useful if you have 'body shape' shapekeys or similar, as having them constantly-active is hugely detrimental to performance.
@@ -159,7 +167,7 @@ For most people, all you'll have to do is:
 
 <img src="images/bake-kaiser.png"/>
 
-**Quest:** 
+**Quest:**
 (Important: I reccomend you set your project's texture format to ASTC, as [reccomended in the docs](https://developer.oculus.com/documentation/unreal/unreal-ide-guide-android/). This doesn't allow crunch compression, but the VRAM size can often be halved or less.)
 <table>
   <tr>
@@ -216,7 +224,7 @@ For most people, all you'll have to do is:
     <td>4759kb</td>
     <td>(compressed, usually less than 1-2MB)</td>
   </tr>
-</table> 
+</table>
 
 **Desktop:**
 
@@ -224,7 +232,7 @@ For most people, all you'll have to do is:
 * Main difference is that you will want to set Anisotropic Filtering to 8x or 16x, for more texture clarity at angles.
 ### How can I see what it'll look like on the Quest?
 
-Almost all Quest worlds use baked lighting settings and a gradient, single-color, or skybox environment lighting. Disable all directional or realtime lights in your avatar scene, and then in the Lighting panel (Window->Rendering->Lighting) see what your model looks like with Source set to Gradient, Single Color (set to white) and Skybox lighting. 
+Almost all Quest worlds use baked lighting settings and a gradient, single-color, or skybox environment lighting. Disable all directional or realtime lights in your avatar scene, and then in the Lighting panel (Window->Rendering->Lighting) see what your model looks like with Source set to Gradient, Single Color (set to white) and Skybox lighting.
 
 ### Note on Bump Map input vs real displacement
 
